@@ -6,10 +6,11 @@ import androidx.fragment.app.Fragment
 import android.widget.EditText
 
 class NhapVeFragment:Fragment(R.layout.fragment_nhap_ve) {
-    private var soThuTu_2326=0
-    override fun onCreate(savedInstance: Bundle?){
-        super.onCreate(savedInstance)
-        soThuTu_2326=savedInstanceState?.getIn("stt")?:0
+    private var soThuTu_2326 = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        soThuTu_2326 = savedInstanceState?.getInt("stt") ?: 0
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -40,10 +41,14 @@ class NhapVeFragment:Fragment(R.layout.fragment_nhap_ve) {
         )
         parentFragmentManager.setFragmentResult(
             "ve_tao", Bundle().apply {
-                putString("maVe",ve.maVe_2326)
-                putString("hoTen",ve.hoTen_2326)
-                putInt("soLuong",ve.soLuong_2326)
-                )}
+                putString("maVe", ve.maVe_2326)
+                putString("hoTen", ve.hoTen_2326)
+                putInt("soLuong", ve.soLuong_2326)
+            }
+        )
+    }
+}
+
 
 
 
